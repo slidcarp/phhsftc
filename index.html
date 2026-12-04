@@ -1,277 +1,1005 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PHHS FTC Robotics Workshop</title>
+
+    <title>PHHS Robotics | Engineering Workshop</title>
+
+    <meta name="description" content="Explore engineering, circuit design, coding, and 3D modeling with the Piedmont Hills FTC Robotics Club. Workshops for students in grades 3rd–9th.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --bg-color: #0f172a;
-            --text-color: #f8fafc;
-            --accent-color: #2563eb;
-            --accent-hover: #1d4ed8;
-            --card-bg: #1e293b;
-            --border-color: #334155;
-            --text-muted: #94a3b8;
+            --bg: #080f1e;
+            --surface: #101b2e;
+            --surface-light: #16243a;
+            --blue: #4388ff;
+            --blue-light: #76aaff;
+            --text: #f4f7fc;
+            --muted: #9baac0;
+            --border: rgba(148, 163, 184, 0.15);
         }
 
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        html {
             scroll-behavior: smooth;
+            scroll-padding-top: 90px;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
         }
 
-        /* Simple Navigation */
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1160px;
+            margin: auto;
+            padding: 0 28px;
+        }
+
+        /* Navigation */
+
         nav {
             position: sticky;
             top: 0;
-            background-color: var(--card-bg);
-            border-bottom: 1px solid var(--border-color);
-            padding: 16px 32px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
             z-index: 1000;
+            background: rgba(8, 15, 30, 0.92);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
         }
 
-        .nav-brand {
-            font-size: 1.25rem;
+        .nav-inner {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 28px;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 19px;
             font-weight: 700;
-            color: var(--text-color);
+        }
+
+        /* Club Logo */
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            object-fit: contain;
+            flex-shrink: 0;
         }
 
         .nav-links {
             display: flex;
-            gap: 24px;
+            align-items: center;
+            gap: 34px;
             list-style: none;
         }
 
         .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
         }
 
         .nav-links a:hover {
-            color: var(--text-color);
+            color: white;
         }
 
-        /* Hero Section */
+        .nav-cta {
+            background: var(--blue);
+            color: white !important;
+            padding: 10px 19px;
+            border-radius: 7px;
+        }
+
+        .nav-cta:hover {
+            background: #3475e8;
+        }
+
+        /* Hero */
+
         .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 110px 20px 100px;
             text-align: center;
-            padding: 64px 20px 48px;
-            max-width: 800px;
-            margin: 0 auto;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.19), transparent 65%),
+                var(--bg);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(148, 163, 184, 0.15) 1px, transparent 1px);
+            background-size: 32px 32px;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--blue-light);
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: 30px;
+            padding: 7px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+
+        .eyebrow span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #60a5fa;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
         }
 
         .hero h1 {
-            font-size: 2.75rem;
-            margin-bottom: 12px;
-            letter-spacing: -0.025em;
+            font-size: clamp(42px, 7vw, 72px);
+            line-height: 1.08;
+            letter-spacing: -2.5px;
+            font-weight: 700;
+            margin-bottom: 23px;
         }
 
-        .hero p {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            margin-bottom: 24px;
+        .hero h1 span {
+            color: var(--blue-light);
         }
 
-        .price-tag {
-            display: inline-block;
-            background-color: var(--border-color);
-            color: var(--text-color);
+        .hero-description {
+            max-width: 660px;
+            margin: auto;
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 28px;
+        }
+
+        .meta-item {
+            color: #d3deed;
+            font-size: 14px;
             font-weight: 600;
-            padding: 6px 16px;
-            border-radius: 20px;
-            margin-bottom: 24px;
+            padding: 9px 15px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid var(--border);
+            border-radius: 7px;
         }
 
-        .register-btn {
-            display: inline-block;
-            background-color: var(--accent-color);
-            color: #ffffff;
-            font-size: 1.1rem;
-            font-weight: 600;
-            text-decoration: none;
-            padding: 12px 28px;
-            border-radius: 6px;
-            transition: background-color 0.2s;
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 37px;
         }
 
-        .register-btn:hover {
-            background-color: var(--accent-hover);
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 23px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.2s ease;
         }
 
-        /* Main Container */
-        .main-container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 20px 64px;
+        .btn-primary {
+            color: white;
+            background: var(--blue);
+            box-shadow: 0 5px 25px rgba(37, 99, 235, 0.2);
         }
+
+        .btn-primary:hover {
+            background: #3475e8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            color: white;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.04);
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface-light);
+        }
+
+        .hero-note {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        /* General Sections */
 
         section {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 32px;
-            margin-top: 32px;
+            padding: 85px 0;
         }
 
-        section h2 {
-            font-size: 1.5rem;
-            margin-bottom: 16px;
-            color: var(--text-color);
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 8px;
+        .section-heading {
+            max-width: 650px;
+            margin-bottom: 38px;
         }
 
-        /* Simple Card Grid */
-        .grid-3 {
+        .section-label {
+            color: var(--blue-light);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.7px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(29px, 4vw, 42px);
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 14px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        /* About */
+
+        .about-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 16px;
-            margin-top: 16px;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--muted);
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+
+        .about-highlight {
+            background: linear-gradient(145deg, #152a4a, #101b2e);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 15px;
+            padding: 35px;
+        }
+
+        .about-highlight .big-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 53px;
+            font-weight: 700;
+            color: var(--blue-light);
+            line-height: 1.2;
+        }
+
+        .about-highlight h3 {
+            font-size: 20px;
+            margin: 12px 0 8px;
+        }
+
+        .about-highlight p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Curriculum */
+
+        .curriculum {
+            background: #0c1628;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
         }
 
         .topic-card {
-            background-color: var(--bg-color);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            padding: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 29px;
+            transition: 0.25s;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+
+        .topic-icon {
+            width: 49px;
+            height: 49px;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            background: rgba(59, 130, 246, 0.12);
+            border-radius: 11px;
+            margin-bottom: 22px;
         }
 
         .topic-card h3 {
-            font-size: 1.1rem;
-            color: var(--text-color);
-            margin-bottom: 8px;
+            font-size: 19px;
+            margin-bottom: 10px;
         }
 
         .topic-card p {
-            font-size: 0.95rem;
-            color: var(--text-muted);
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
         }
 
-        /* Status Badge */
-        .status-badge {
-            display: inline-block;
-            background-color: rgba(37, 99, 235, 0.15);
-            color: #60a5fa;
-            border: 1px solid rgba(37, 99, 235, 0.3);
-            padding: 12px 20px;
-            border-radius: 6px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-top: 12px;
+        /* Details */
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
         }
 
-        .promo-notice {
-            margin-top: 16px;
-            color: #60a5fa;
+        .detail-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 23px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .detail-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            background: rgba(59, 130, 246, 0.12);
+            border-radius: 9px;
+            display: grid;
+            place-items: center;
+            font-size: 19px;
+        }
+
+        .detail-card small {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .detail-card strong {
+            font-size: 15px;
             font-weight: 600;
+        }
+
+        .registration-status {
+            margin-top: 28px;
+            padding: 23px 25px;
+            background: rgba(37, 99, 235, 0.09);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: 11px;
+        }
+
+        .status-title {
+            color: var(--blue-light);
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .registration-status p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Registration */
+
+        .registration {
+            background: #0c1628;
+            border-top: 1px solid var(--border);
+        }
+
+        .registration-box {
+            text-align: center;
+            padding: 55px 30px;
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: 17px;
+            background:
+                radial-gradient(ellipse at top, rgba(37, 99, 235, 0.17), transparent 75%),
+                var(--surface);
+        }
+
+        .registration-box h2 {
+            font-size: clamp(28px, 4vw, 39px);
+            margin-bottom: 13px;
+        }
+
+        .registration-box > p {
+            color: var(--muted);
+            max-width: 580px;
+            margin: 0 auto 28px;
+        }
+
+        .registration-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 13px;
+            flex-wrap: wrap;
+        }
+
+        .register-btn {
+            background: var(--blue);
+            color: white;
+        }
+
+        .register-btn:hover {
+            background: #3475e8;
+            transform: translateY(-2px);
+        }
+
+        /* Contact */
+
+        .contact-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 32px;
+            border-radius: 13px;
+        }
+
+        .contact-content h3 {
+            font-size: 21px;
+            margin-bottom: 5px;
+        }
+
+        .contact-content p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .email-link {
+            color: var(--blue-light);
+            font-weight: 700;
+            font-size: 15px;
+            word-break: break-word;
+        }
+
+        .email-link:hover {
+            color: white;
         }
 
         /* Footer */
+
         footer {
+            border-top: 1px solid var(--border);
+            padding: 29px 20px;
             text-align: center;
-            padding: 32px 20px;
-            border-top: 1px solid var(--border-color);
-            color: var(--text-muted);
-            font-size: 0.9rem;
+            color: var(--muted);
+            font-size: 12px;
         }
 
-        @media (max-width: 640px) {
-            .nav-links { display: none; }
-            .hero h1 { font-size: 2rem; }
+        footer strong {
+            color: #dbe6f5;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 800px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .topic-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links li:nth-child(2),
+            .nav-links li:nth-child(4) {
+                display: none;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .container {
+                padding: 0 19px;
+            }
+
+            .nav-inner {
+                padding: 0 17px;
+                height: 67px;
+            }
+
+            .brand {
+                font-size: 16px;
+            }
+
+            .brand-logo {
+                width: 40px;
+                height: 40px;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .nav-cta {
+                padding: 8px 11px;
+            }
+
+            .hero {
+                padding: 85px 18px 75px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1.5px;
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .registration-box {
+                padding: 38px 19px;
+            }
+
+            .registration-buttons {
+                flex-direction: column;
+            }
+
+            .registration-buttons .btn {
+                width: 100%;
+            }
+
+            .contact-content {
+                padding: 24px;
+            }
         }
     </style>
 </head>
+
 <body>
 
-    <!-- Simple Navigation -->
+    <!-- Navigation -->
+
     <nav>
-        <div class="nav-brand">PHHS Robotics</div>
-        <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#curriculum">Curriculum</a></li>
-            <li><a href="#details">Details</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+        <div class="nav-inner">
+
+            <a href="#" class="brand">
+                <img
+                    src="phhs-logo.png"
+                    alt="PHHS Robotics Club Logo"
+                    class="brand-logo"
+                >
+                PHHS Robotics
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#curriculum">Programs</a></li>
+                <li><a href="#details">Details</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#register" class="nav-cta">Register</a></li>
+            </ul>
+
+        </div>
     </nav>
 
-    <!-- Hero Header -->
+
+    <!-- Hero -->
+
     <header class="hero">
-        <h1>Robotics Workshop</h1>
-        <p>For Elementary/Middle School Students (Grades 3rd – 8th)</p>
-        <div class="price-tag">$20 per workshop</div>
-                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdgbR80LM4KacEFCkg7q_fMl4pc5btouMS2Y71B_8XckHNI-g/viewform" target="_blank" class="register-btn">Elementary School Form</a>
-            <a href="https://docs.google.com/forms/d/1ZLYyAlt0DChUuGoPjFi1Dx1w7VEQHFhZMUNf2K_CDPk/viewform" target="_blank" class="register-btn" style="background-color: #059669;">Middle School Form</a>
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                <span></span>
+                Piedmont Hills FTC Robotics Club
+            </div>
+
+            <h1>
+                Discover the World of<br>
+                <span>Robotics & Engineering.</span>
+            </h1>
+
+            <p class="hero-description">
+                Explore technology, experiment with engineering,
+                and develop new skills through interactive workshops
+                led by student mentors.
+            </p>
+
+            <div class="hero-meta">
+                <div class="meta-item">Grades 3rd–9th</div>
+                <div class="meta-item">$20 Per Workshop</div>
+                <div class="meta-item">No Experience Required</div>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#register" class="btn btn-primary">
+                    Explore Registration →
+                </a>
+
+                <a href="#curriculum" class="btn btn-secondary">
+                    Explore Workshops
+                </a>
+            </div>
+
+            <p class="hero-note">
+                Learn. Create. Innovate.
+            </p>
+
         </div>
+
     </header>
 
-    <div class="main-container">
 
-        <!-- About Section -->
+    <main>
+
+        <!-- About -->
+
         <section id="about">
-            <h2>About The Program</h2>
-            <p>
-                The Piedmont Hills FTC Robotics Club is is offering a circut design workshop for grades 3-8 with student mentors that are fun and enjoyable.
-            </p>
-        </section>
 
-        <!-- Topics Covered -->
-        <section id="curriculum">
-            <h2>Topics Covered</h2>
-            <div class="grid-3">
-                <div class="topic-card">
-                    <h3>Circuit Building</h3>
-                    <p>Use a simulator to build projects using LEDs, sensors, and components.</p>
+            <div class="container">
+
+                <div class="about-grid">
+
+                    <div class="about-text">
+
+                        <div class="section-label">About the program</div>
+
+                        <div class="section-heading">
+                            <h2>Building tomorrow's innovators, one project at a time.</h2>
+                        </div>
+
+                        <p>
+                            The Piedmont Hills FTC Robotics Club is offering
+                            an interactive circuit design workshop for
+                            elementary, middle, and high school students
+                            in grades 3rd–9th.
+                        </p>
+
+                        <p>
+                            With guidance from student mentors, participants
+                            will explore engineering concepts, experiment
+                            with technology, and develop their creativity
+                            through hands-on digital projects.
+                        </p>
+
+                        <p>
+                            Whether you're completely new to robotics or
+                            already interested in technology, there's
+                            something to discover.
+                        </p>
+
+                    </div>
+
+                    <div class="about-highlight">
+
+                        <div class="big-number">3rd–9th</div>
+
+                        <h3>Designed for Young Innovators</h3>
+
+                        <p>
+                            An opportunity for elementary, middle, and
+                            high school students to explore engineering,
+                            technology, and creative problem-solving.
+                        </p>
+
+                    </div>
+
                 </div>
-                <div class="topic-card">
-                    <h3>Coding Challenges</h3>
-                    <p>Write code, solve challenges and bring your circuit to life.</p>
-                </div>
-                <div class="topic-card">
-                    <h3>3D Modeling</h3>
-                    <p>Design your own 3D creations and explore digital design.</p>
-                </div>
+
             </div>
+
         </section>
 
-        <!-- Workshop Details & Location -->
+
+        <!-- Curriculum -->
+
+        <section id="curriculum" class="curriculum">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="section-label">What you'll explore</div>
+
+                    <h2>Explore. Experiment. Create.</h2>
+
+                    <p>
+                        Discover different areas of engineering and
+                        technology through three exciting learning topics.
+                    </p>
+
+                </div>
+
+                <div class="topic-grid">
+
+                    <div class="topic-card">
+
+                        <div class="topic-icon">⚡</div>
+
+                        <h3>Circuit Building</h3>
+
+                        <p>
+                            Use a simulator to build projects using LEDs,
+                            sensors, and electronic components.
+                        </p>
+
+                    </div>
+
+                    <div class="topic-card">
+
+                        <div class="topic-icon">⌨</div>
+
+                        <h3>Coding Challenges</h3>
+
+                        <p>
+                            Write code, solve challenges, and bring
+                            your circuits and creative ideas to life.
+                        </p>
+
+                    </div>
+
+                    <div class="topic-card">
+
+                        <div class="topic-icon">◇</div>
+
+                        <h3>3D Modeling</h3>
+
+                        <p>
+                            Design your own 3D creations and discover
+                            the possibilities of digital design.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Details -->
+
         <section id="details">
-            <h2>Dates &amp; Location</h2>
-            <p><strong>Location:</strong> Online via Google Meets</p>
-            <p style="margin-top: 8px;"><strong>Dates:</strong> November 7, November 14, and December 5, 2026</p>
-            <p style="margin-top: 8px;"><strong>Time:</strong> 9:30 AM – 11:15 AM</p>
-            
-            <div style="margin-top: 16px;">
-                <div class="status-badge">Status: Open for Registration. No prior experience required!</div>
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="section-label">Plan your experience</div>
+
+                    <h2>Workshop Details</h2>
+
+                    <p>
+                        Everything you need to know before getting started.
+                    </p>
+
+                </div>
+
+                <div class="details-grid">
+
+                    <div class="detail-card">
+
+                        <div class="detail-icon">📅</div>
+
+                        <div>
+                            <small>Workshop Date</small>
+                            <strong>Dec 5</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="detail-card">
+
+                        <div class="detail-icon">🕘</div>
+
+                        <div>
+                            <small>Time</small>
+                            <strong>9:30 AM – 11:15 AM</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="detail-card">
+
+                        <div class="detail-icon">💻</div>
+
+                        <div>
+                            <small>Location</small>
+                            <strong>Online via Google Meets</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="detail-card">
+
+                        <div class="detail-icon">💵</div>
+
+                        <div>
+                            <small>Registration Fee</small>
+                            <strong>$20 per workshop</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="registration-status">
+
+                    <div class="status-title">
+                        Registration Information
+                    </div>
+
+                    <p>
+                        Status: Open for Registration.
+                        No prior experience required!
+                    </p>
+
+                </div>
+
             </div>
-            
-            <p class="promo-notice">Early Bird Discount: Register before November 1st and receive 15% off!</p>
+
         </section>
 
-        <!-- Contact Section -->
+
+        <!-- Registration -->
+
+        <section id="register" class="registration">
+
+            <div class="container">
+
+                <div class="registration-box">
+
+                    <div class="section-label">Get started</div>
+
+                    <h2>Ready to Start Creating?</h2>
+
+                    <p>
+                        Take the first step into engineering and technology.
+                        Register using the form below to get started.
+                    </p>
+
+                    <div class="registration-buttons">
+
+                        <a
+                            href="https://docs.google.com/forms/d/e/1FAIpQLSeSyWyr2d1e-GIGiFClNfXCBnG4mjU8XrBv3OKh7usJo15G5g/viewform"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn register-btn"
+                        >
+                            Register Now →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Contact -->
+
         <section id="contact">
-            <h2>Contact Us</h2>
-            <p>Have questions about registration or scheduling?</p>
-            <p style="margin-top: 8px;"><strong>Email:</strong> <a href="mailto:phhsftcclub@gmail.com" style="color: #60a5fa;">phhsftcclub@gmail.com</a></p>
+
+            <div class="container">
+
+                <div class="contact-content">
+
+                    <div>
+                        <div class="section-label">Get in touch</div>
+
+                        <h3>Have Questions?</h3>
+
+                        <p>
+                            Questions about registration or scheduling?
+                            We'd be happy to help.
+                        </p>
+                    </div>
+
+                    <a
+                        href="mailto:phhsftcclub@gmail.com"
+                        class="email-link"
+                    >
+                        phhsftcclub@gmail.com →
+                    </a>
+
+                </div>
+
+            </div>
+
         </section>
 
-    </div>
+    </main>
+
+
+    <!-- Footer -->
 
     <footer>
-        <p>&copy; 2026 Piedmont Hills Robotics Club. All rights reserved.</p>
+        <p>
+            © 2026 <strong>Piedmont Hills Robotics Club.</strong>
+            All rights reserved.
+        </p>
     </footer>
 
 </body>
